@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Konfigurasi - Predictive Maintenance</title>
+    <link rel="stylesheet" href="../css/dasar.css?v=20261203-4">
+    <link rel="stylesheet" href="../css/konfigurasi.css?v=20261208-4">
+  </head>
+
+  <body>
+    <main class="dashboard configuration-page">
+      <header class="top-bar">
+        <div>
+          <h1>Konfigurasi</h1>
+          <p class="updated-at">Atur batas sensor dan komponen yang ditampilkan</p>
+        </div>
+        <div class="controls">
+          <span class="save-status" id="status" role="status"></span>
+          <button type="button" class="is-active" id="simpan" hidden>Simpan perubahan</button>
+        </div>
+      </header>
+
+      <div class="settings-layout">
+        <section id="panel" aria-label="Konfigurasi per gedung dan mesin" aria-live="polite"></section>
+      </div>
+    </main>
+
+    <dialog class="component-settings-dialog" id="component-settings-dialog" aria-labelledby="component-dialog-title">
+      <form method="dialog" class="component-dialog-shell" id="component-settings-form">
+        <header class="component-dialog-header">
+          <div>
+            <p class="settings-eyebrow" id="component-dialog-building"></p>
+            <h2 id="component-dialog-title">Atur Komponen</h2>
+            <p id="component-dialog-description"></p>
+          </div>
+          <button type="button" class="dialog-close" id="component-dialog-close" aria-label="Tutup pengaturan">×</button>
+        </header>
+        <div class="component-dialog-content" id="component-dialog-sensors"></div>
+        <footer class="component-dialog-footer">
+          <p class="dialog-message" id="component-dialog-message" role="status"></p>
+          <div>
+            <button type="button" class="btn" id="component-dialog-cancel">Batal</button>
+            <button type="submit" class="dialog-save" id="component-dialog-save">Simpan Pengaturan</button>
+          </div>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog class="record-editor-dialog" id="record-editor-dialog" aria-labelledby="record-editor-title">
+      <form class="record-editor-shell" id="record-editor-form">
+        <header class="component-dialog-header">
+          <div>
+            <p class="settings-eyebrow" id="record-editor-building"></p>
+            <h2 id="record-editor-title">Kelola data</h2>
+            <p id="record-editor-description"></p>
+          </div>
+          <button type="button" class="dialog-close" id="record-editor-close" aria-label="Tutup">×</button>
+        </header>
+        <div class="record-editor-content">
+          <div class="record-editor-field record-editor-static">
+            <span>Gedung</span>
+            <strong id="record-editor-building-name"></strong>
+          </div>
+          <div class="record-editor-field" id="record-editor-machine-input-row">
+            <label for="record-editor-machine-input">Nama mesin</label>
+            <input id="record-editor-machine-input" type="text" maxlength="100" required>
+          </div>
+          <div class="record-editor-field record-editor-static" id="record-editor-machine-static-row" hidden>
+            <span>Mesin</span>
+            <strong id="record-editor-machine-static"></strong>
+          </div>
+          <div class="record-editor-field" id="record-editor-component-id-row">
+            <label for="record-editor-component-id">ID komponen / kode sensor</label>
+            <input id="record-editor-component-id" type="text" inputmode="numeric"
+              pattern="[1-9][0-9]*" maxlength="19" required>
+            <small>Gunakan ID unik yang sama dengan kode yang dikirim perangkat sensor.</small>
+          </div>
+          <div class="record-editor-field record-editor-static" id="record-editor-component-id-static-row" hidden>
+            <span>ID komponen</span>
+            <strong id="record-editor-component-id-static"></strong>
+          </div>
+          <div class="record-editor-field" id="record-editor-component-name-row">
+            <label for="record-editor-component-name">Nama komponen</label>
+            <input id="record-editor-component-name" type="text" maxlength="100" required>
+          </div>
+        </div>
+        <footer class="component-dialog-footer">
+          <p class="dialog-message" id="record-editor-message" role="status"></p>
+          <div>
+            <button type="button" class="btn" id="record-editor-cancel">Batal</button>
+            <button type="submit" class="dialog-save" id="record-editor-save">Simpan</button>
+          </div>
+        </footer>
+      </form>
+    </dialog>
+
+    <script src="../js/data.js?v=20261216-6"></script>
+    <script src="../js/konfigurasi.js?v=20261208-6"></script>
+  </body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detail Alert - Predictive Maintenance</title>
+    <link rel="stylesheet" href="../css/dasar.css?v=20261203-4">
+    <link rel="stylesheet" href="../css/alert.css?v=20261217-1">
+  </head>
+  <body>
+    <main class="dashboard alert-page">
+      <header class="top-bar">
+        <div>
+          <h1>Detail Alert</h1>
+          <p class="updated-at" id="alert-page-message">Memuat informasi alert...</p>
+        </div>
+        <a class="nav-link" id="alert-back-link" href="dashboard.html?v=20261203-6">Kembali ke Dashboard</a>
+      </header>
+
+      <section class="alert-detail-layout" id="alert-detail" hidden>
+        <article class="card alert-detail-card">
+          <div class="section-heading">
+            <div>
+              <p class="alert-detail-eyebrow" id="alert-location"></p>
+              <h2 id="alert-machine"></h2>
+            </div>
+            <span class="status-badge" id="alert-severity"></span>
+          </div>
+
+          <dl class="alert-facts">
+            <div><dt>Komponen</dt><dd id="alert-component"></dd></div>
+            <div><dt>ID Komponen</dt><dd id="alert-component-id"></dd></div>
+            <div><dt>Parameter</dt><dd id="alert-parameter"></dd></div>
+            <div><dt>Nilai saat alert terpicu</dt><dd id="alert-trigger-value"></dd></div>
+            <div><dt>Nilai saat ini</dt><dd id="alert-current"></dd></div>
+            <div><dt>Nilai tertinggi selama kejadian</dt><dd id="alert-peak"></dd></div>
+            <div><dt>Waktu nilai tertinggi</dt><dd id="alert-peak-time"></dd></div>
+            <div><dt>Ambang Warning / Critical</dt><dd id="alert-threshold"></dd></div>
+            <div><dt>Riwayat eskalasi</dt><dd id="alert-escalation"></dd></div>
+            <div><dt>Waktu kejadian</dt><dd id="alert-start"></dd></div>
+            <div><dt>Durasi kejadian</dt><dd id="alert-duration"></dd></div>
+            <div><dt>Pembaruan terakhir</dt><dd id="alert-updated"></dd></div>
+            <div><dt>Waktu selesai</dt><dd id="alert-finished"></dd></div>
+          </dl>
+        </article>
+
+        <article class="card handling-card">
+          <div class="section-heading">
+            <h2>Status Penanganan</h2>
+            <span class="handling-badge" id="handling-current"></span>
+          </div>
+          <p class="handling-updated" id="handling-updated"></p>
+          <p>Pilih status terbaru untuk mencatat tindak lanjut alert ini.</p>
+          <form id="handling-form">
+            <label for="handling-status">Status</label>
+            <select id="handling-status" name="status_penanganan">
+              <option>Belum Ditangani</option>
+              <option>Sedang Ditangani</option>
+              <option>Telah Ditangani</option>
+            </select>
+            <button type="submit" id="handling-save">Simpan Status</button>
+            <p class="form-message" id="handling-message" role="status"></p>
+          </form>
+
+          <h3>Riwayat perubahan status</h3>
+          <ol class="handling-history" id="handling-history"></ol>
+        </article>
+
+        <article class="card trend-card">
+          <div class="section-heading">
+            <div>
+              <p class="alert-detail-eyebrow">RIWAYAT PEMBACAAN</p>
+              <h2 id="trend-title">Riwayat seluruh sensor komponen</h2>
+            </div>
+            <div class="alert-range-presets" role="group" aria-label="Rentang waktu grafik alert">
+              <button type="button" class="is-selected" data-alert-window="default" aria-pressed="true">-30m / +30m</button>
+              <button type="button" data-alert-window="1h" aria-pressed="false">-1 jam / +30m</button>
+              <button type="button" data-alert-window="2h" aria-pressed="false">-2 jam / +30m</button>
+              <button type="button" data-alert-window="event" aria-pressed="false">Seluruh kejadian</button>
+            </div>
+            <span class="trend-range" id="trend-range"></span>
+          </div>
+          <div class="alert-trend-chart" id="alert-trend-chart" aria-label="Grafik seluruh sensor komponen"></div>
+          <p class="trend-caption">Default menampilkan 30 menit sebelum hingga 30 menit sesudah alert; pilih seluruh kejadian untuk melihat semua rekaman selama insiden. Celah tanpa data dipisahkan. Titik berwarna menandai pelanggaran threshold; garis vertikal menandai awal alert dan eskalasi.</p>
+        </article>
+      </section>
+    </main>
+    <script src="../js/data.js?v=20261216-6"></script>
+    <script src="../js/alert.js?v=20261217-1"></script>
+  </body>
+</html>

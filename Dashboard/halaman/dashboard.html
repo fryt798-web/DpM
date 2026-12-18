@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard Predictive Maintenance</title>
+    <link rel="stylesheet" href="../css/dasar.css?v=20261203-4">
+    <link rel="stylesheet" href="../css/dashboard.css?v=20261217-2">
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="top-bar">
+        <div>
+          <h1>Dashboard Predictive Maintenance</h1>
+          <p class="updated-at">Data diperbarui pukul 09:41:22</p>
+        </div>
+        <div class="controls">
+          <select id="building-filter" aria-label="Pilih gedung yang dimonitoring">
+          </select>
+          <span class="live-status">● Live</span>
+        </div>
+      </header>
+
+      <section class="kpi-grid" id="kpi" aria-label="Ringkasan status mesin"></section>
+
+      <section class="content-grid">
+        <article class="card" id="area">
+          <div class="slide-progress" aria-hidden="true">
+            <span class="slide-progress-bar"></span>
+          </div>
+          <div class="section-heading">
+            <h2>Status Mesin</h2>
+            <div class="pager" id="pager" aria-label="Slide"></div>
+          </div>
+          <div class="chart-legend">
+            <span class="lg lg-warn">Ambang Warning</span>
+            <span class="lg lg-crit">Ambang Critical</span>
+            <span class="lg-note" id="note"></span>
+          </div>
+          <div class="slides" id="slides"></div>
+        </article>
+
+        <aside class="card" aria-label="Alert aktif">
+          <div class="section-heading">
+            <h2>Alert Aktif</h2>
+            <span class="alert-count" id="alert-count"></span>
+          </div>
+          <p class="alert-summary" id="alert-summary">Peringatan sensor pada mesin yang sedang dipantau.</p>
+          <div class="alert-list" id="alerts"></div>
+        </aside>
+      </section>
+    </main>
+
+    <dialog class="alert-modal" id="alert-modal" aria-labelledby="alert-modal-title">
+      <div class="alert-modal-header">
+        <span class="alert-modal-icon" aria-hidden="true">!</span>
+        <div>
+          <p class="alert-modal-eyebrow">Alert baru terdeteksi</p>
+          <h2 id="alert-modal-title">Peringatan mesin</h2>
+        </div>
+        <button type="button" class="alert-modal-close" id="alert-modal-close" aria-label="Tutup notifikasi">×</button>
+      </div>
+      <div class="alert-modal-content">
+        <p id="alert-modal-machine"></p>
+        <p id="alert-modal-component"></p>
+        <p id="alert-modal-reading"></p>
+        <p id="alert-modal-time"></p>
+        <p id="alert-modal-countdown" class="alert-modal-countdown"></p>
+      </div>
+      <div class="alert-modal-actions">
+        <button type="button" class="alert-dismiss" id="alert-dismiss">Tutup</button>
+        <a class="alert-open-detail" id="alert-open-detail" href="#">Lihat Detail</a>
+      </div>
+    </dialog>
+
+    <script src="../js/data.js?v=20261216-6"></script>
+    <script src="../js/dashboard.js?v=20261217-4"></script>
+  </body>
+</html>

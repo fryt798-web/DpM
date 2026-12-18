@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101827">
+    <title>Simulasi Alert Realtime - Predictive Maintenance</title>
+    <link rel="stylesheet" href="../css/dasar.css?v=20261203-4">
+    <link rel="stylesheet" href="../css/alert-realtime.css?v=20261203-4">
+  </head>
+  <body>
+    <main class="dashboard realtime">
+      <header class="top-bar">
+        <div>
+          <h1>Predictive Maintenance - Detail Mesin</h1>
+          <p class="updated-at">Gedung N5 · diperbarui pukul <span id="clock">--:--:--</span> · Simulasi</p>
+        </div>
+        <div class="controls">
+          <span class="live-status"><i></i> Live simulasi</span>
+          <button type="button" class="button button-dark" id="replay-alert">Simulasikan alert baru</button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="breadcrumbs"><span>Dashboard</span><b>/</b><span id="building-name">Gedung N5</span><b>/</b><strong id="machine-crumb">PU Door</strong></div>
+
+        <section class="machine-heading">
+          <div>
+            <p class="eyebrow">DETAIL MESIN</p>
+            <h1 id="machine-name">PU Door</h1>
+            <p class="machine-subtitle"><span class="online-dot"></span> Mesin menyala <span class="separator">·</span> Area produksi N5</p>
+          </div>
+          <div class="heading-actions">
+            <span class="last-updated">Terakhir diperbarui <strong id="updated-at">--:--:--</strong></span>
+          </div>
+        </section>
+
+        <section class="status-banner is-hidden" aria-label="Status mesin">
+          <span class="status-icon" aria-hidden="true">!</span>
+          <div><strong>Perlu perhatian</strong><span>Ketidaknormalan terdeteksi pada salah satu komponen mesin</span></div>
+          <span class="banner-time"><i></i> BARU SAJA</span>
+        </section>
+
+        <section class="metric-grid" aria-label="Pengukuran terkini">
+          <article class="metric-card">
+            <div class="metric-top"><span>Suhu tertinggi</span><span class="metric-symbol temp">↗</span></div>
+            <div class="metric-value"><strong id="temperature">92</strong><span>°C</span></div>
+            <div class="metric-foot"><span class="severity-dot"></span><strong id="temperature-status">Critical</strong><span>· Motor Shuttle</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Getaran tertinggi</span><span class="metric-symbol vibration">⌁</span></div>
+            <div class="metric-value"><strong id="vibration">7.8</strong><span>mm/s</span></div>
+            <div class="metric-foot"><span class="severity-dot warning"></span><strong>Warning</strong><span>· Motor Shuttle</span></div>
+          </article>
+          <article class="metric-card metric-card-muted">
+            <div class="metric-top"><span>Status operasional</span><span class="metric-symbol ok">✓</span></div>
+            <div class="metric-value"><strong class="operational">Menyala</strong></div>
+            <div class="metric-foot"><span class="online-dot"></span><span>Terhubung ke sistem monitoring</span></div>
+          </article>
+        </section>
+
+        <section class="detail-grid">
+          <article class="panel trend-panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">PEMANTAUAN KOMPONEN</p><h2 id="component-name">Motor Shuttle</h2></div>
+              <span class="critical-badge"><i></i> Critical</span>
+            </div>
+            <div class="chart-summary"><span>Suhu <strong id="chart-value">92 °C</strong></span><span>Ambang critical <strong id="chart-threshold">90 °C</strong></span></div>
+            <div class="chart" id="trend-chart" role="img" aria-label="Grafik tren suhu Motor Shuttle"></div>
+            <div class="chart-labels"><span>09:00</span><span>09:15</span><span>09:30</span><span>Sekarang</span></div>
+            <div class="trend-note"><span class="legend-line"></span> Suhu mesin <span class="legend-dash"></span> Ambang critical</div>
+          </article>
+
+          <article class="panel component-panel">
+            <div class="panel-heading"><div><p class="eyebrow">KONDISI MESIN</p><h2>Komponen terpantau</h2></div><span class="component-count">5 komponen</span></div>
+            <div class="component-list" id="component-list"></div>
+            <button type="button" class="text-button" id="show-component">Lihat semua komponen <span aria-hidden="true">→</span></button>
+          </article>
+        </section>
+      </div>
+
+      <aside class="dashboard-peek" aria-label="Pratinjau dashboard utama">
+        <div class="peek-top">
+          <div class="peek-title"><span class="peek-logo">P</span><div><strong>Dashboard utama</strong><small>Gedung <span id="peek-building">N5</span> · Live</small></div></div>
+          <span class="peek-live"><i></i> LIVE</span>
+        </div>
+        <div class="peek-stats">
+          <div><small>Total mesin</small><strong id="peek-total">5</strong></div>
+          <div><small>Alert aktif</small><strong class="peek-alert-count" id="peek-alerts">2</strong></div>
+          <div><small>Normal</small><strong class="peek-normal" id="peek-normal">3</strong></div>
+        </div>
+        <div class="peek-machine">
+          <span class="peek-machine-icon">⌁</span>
+          <div><strong id="peek-machine-name">PU Door</strong><small>Motor Shuttle · Suhu tinggi</small></div>
+          <span class="peek-critical">CRITICAL</span>
+        </div>
+        <div class="peek-footer"><span>Ringkasan status mesin</span><span>↗</span></div>
+      </aside>
+
+      <div class="alert-backdrop is-hidden" id="alert-backdrop"></div>
+      <section class="alert-dialog is-hidden" id="alert-dialog" role="alertdialog" aria-modal="true" aria-labelledby="alert-title" aria-describedby="alert-description">
+        <button type="button" class="dialog-close" id="close-alert" aria-label="Tutup notifikasi">×</button>
+        <div class="alert-emblem"><span>!</span><i></i></div>
+        <p class="alert-overline"><span></span> ALERT REALTIME <span></span></p>
+        <h2 id="alert-title">Ketidaknormalan terdeteksi</h2>
+        <p class="dialog-machine"><strong id="dialog-machine">PU Door</strong><span>›</span><span id="dialog-component">Motor Shuttle</span></p>
+        <div class="alert-reading">
+          <div><span>Suhu terukur</span><strong><span id="dialog-temperature">92</span><small>°C</small></strong></div>
+          <span class="reading-divider"></span>
+          <div><span>Ambang critical</span><strong><span id="dialog-threshold">90</span><small>°C</small></strong></div>
+        </div>
+        <p class="alert-description" id="alert-description">Suhu Motor Shuttle telah melewati ambang critical. Sistem otomatis membuka detail mesin untuk pemantauan lebih lanjut.</p>
+        <button type="button" class="button button-alert" id="acknowledge-alert">Pantau mesin ini <span aria-hidden="true">→</span></button>
+        <div class="dialog-foot"><span class="pulse-dot"></span> Notifikasi diterima <strong id="alert-time">--:--:--</strong></div>
+      </section>
+    </main>
+    <script src="../js/data.js?v=20261216-6"></script>
+    <script src="../js/alert-realtime.js?v=20261216-1"></script>
+  </body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Analisis Data Mesin - Predictive Maintenance</title>
+    <link rel="stylesheet" href="../css/dasar.css?v=20261203-4">
+    <link rel="stylesheet" href="../css/rincian.css?v=20261217-2">
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="analysis-header">
+        <div class="top-bar-title">
+          <p class="analysis-eyebrow">PREDICTIVE MAINTENANCE <span>/</span> ANALISIS</p>
+          <h1 id="judul-rincian">Analisis Data Mesin</h1>
+          <p class="updated-at" id="periode" aria-live="polite">Ringkasan kondisi dan tren sensor mesin</p>
+          <p class="haiwell-header-ip" id="haiwell-access" aria-label="IP Haiwell" aria-live="polite" hidden></p>
+        </div>
+        <section class="analysis-filter-panel" aria-label="Filter analisis">
+          <div class="controls" role="toolbar" aria-label="Filter data">
+            <div class="control-group filter-building-control">
+              <label class="control-label" for="filter-gedung">
+                <span>Gedung</span>
+              </label>
+              <select id="filter-gedung" aria-label="Pilih gedung"></select>
+            </div>
+            <div class="control-group filter-machine-control">
+              <label class="control-label" for="filter-mesin">
+                <span>Mesin</span>
+              </label>
+              <select id="filter-mesin" aria-label="Pilih mesin">
+                <option value="">Semua mesin</option>
+              </select>
+            </div>
+            <div class="control-group filter-component-control" id="komponen-group" hidden>
+              <label class="control-label" for="filter-komponen">
+                <span>Komponen</span>
+              </label>
+              <select id="filter-komponen" aria-label="Pilih komponen">
+                <option value="">Semua komponen</option>
+              </select>
+            </div>
+            <div class="range-control">
+              <span class="control-label">Periode</span>
+              <div class="range-group" role="group" aria-label="Rentang waktu">
+                <button type="button" class="is-active" data-range="1jam">1 jam</button>
+                <button type="button" data-range="24jam">24 jam</button>
+                <button type="button" data-range="7hari">7 hari</button>
+                <button type="button" data-range="30hari">30 hari</button>
+                <details class="date-picker" id="date-picker">
+                  <summary id="pilih-tanggal" title="Pilih rentang tanggal" aria-label="Pilih tanggal kustom">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <rect x="3.5" y="5" width="17" height="16" rx="2"></rect>
+                      <path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17M8 13h2m4 0h2M8 17h2"></path>
+                    </svg>
+                  </summary>
+                  <div class="date-popover">
+                    <label for="tanggal-mulai">Mulai
+                      <input type="date" id="tanggal-mulai" aria-label="Tanggal mulai">
+                    </label>
+                    <label for="tanggal-akhir">Akhir
+                      <input type="date" id="tanggal-akhir" aria-label="Tanggal akhir">
+                    </label>
+                    <button type="button" id="terapkan-tanggal">Terapkan</button>
+                  </div>
+                </details>
+              </div>
+            </div>
+            <button type="button" class="export-open-button" id="export-open">Download / Export</button>
+          </div>
+        </section>
+      </header>
+
+      <dialog class="export-dialog" id="export-dialog" aria-labelledby="export-dialog-title">
+        <div class="export-dialog-header">
+          <div>
+            <p class="analysis-eyebrow">LAPORAN SENSOR</p>
+            <h2 id="export-dialog-title">Download / Export</h2>
+          </div>
+          <button type="button" class="export-close-button" id="export-close" aria-label="Tutup">×</button>
+        </div>
+        <section id="export-format-step">
+          <p class="export-step-label">1. Pilih format</p>
+          <div class="export-choice-grid">
+            <button type="button" class="export-choice" data-export-format="xlsx">
+              <strong>Excel (.xlsx)</strong>
+              <small>3 tab: ringkasan alert, statistik, dan data sensor</small>
+            </button>
+            <button type="button" class="export-choice" data-export-format="csv">
+              <strong>CSV (.csv)</strong>
+              <small>Data bersih untuk diolah kembali</small>
+            </button>
+          </div>
+        </section>
+        <section id="export-range-step" hidden>
+          <p class="export-step-label">2. Pilih durasi data</p>
+          <div class="export-choice-grid export-duration-choices" role="group" aria-label="Durasi data ekspor">
+            <button type="button" class="export-choice" data-export-range="7hari">
+              <strong>1 Minggu Terakhir</strong>
+              <small>7 hari</small>
+            </button>
+            <button type="button" class="export-choice" data-export-range="30hari">
+              <strong>1 Bulan Terakhir</strong>
+              <small>30 hari</small>
+            </button>
+            <button type="button" class="export-choice" data-export-range="custom">
+              <strong>Rentang Tanggal Kustom</strong>
+              <small>Pilih tanggal mulai dan selesai</small>
+            </button>
+          </div>
+          <div class="export-custom-dates" id="export-custom-dates" hidden>
+            <label for="export-start-date">Tanggal Mulai
+              <input type="date" id="export-start-date" disabled>
+            </label>
+            <label for="export-end-date">Tanggal Selesai
+              <input type="date" id="export-end-date" disabled>
+            </label>
+          </div>
+          <p class="export-date-range" id="export-date-range" aria-live="polite"></p>
+          <p class="export-message" id="export-message" role="status" aria-live="polite"></p>
+          <div class="export-dialog-actions">
+            <button type="button" class="export-secondary-button" id="export-back">Kembali</button>
+            <button type="button" class="export-download-button" id="export-download" disabled>Unduh Laporan</button>
+          </div>
+        </section>
+      </dialog>
+
+      <p class="rincian-message" id="rincian-message" role="status" aria-live="polite"></p>
+      <div id="view-all" class="view"></div>
+      <div id="view-one" class="view" hidden></div>
+      <div id="alert-list-view" class="view" hidden></div>
+      <div id="trend-tooltip" class="trend-tooltip" role="tooltip" hidden></div>
+    </main>
+
+    <aside class="mini-dashboard" id="mini-dashboard" aria-label="Dashboard ringkas" hidden>
+      <div class="mini-dashboard-bar">
+        <strong>Dashboard</strong>
+        <button type="button" id="mini-dashboard-close" aria-label="Sembunyikan dashboard ringkas">Sembunyikan</button>
+      </div>
+      <iframe src="../halaman/dashboard.html?mini=1" title="Dashboard ringkas"></iframe>
+    </aside>
+
+    <script src="../js/data.js?v=20261217-1"></script>
+    <script src="../js/rincian.js?v=20261217-6"></script>
+  </body>
+</html>
